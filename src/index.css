@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #050505;
+  --color-surface: #0f0f0f;
+  --color-surface-elevated: #161616;
+  --color-paper: #f4f3ef;
+  --color-vermilion: #ef3e2c;
+  --color-vermilion-dark: #c92d1c;
+  --color-ink-muted: #9a9992;
+
+  --font-condensed: "Anton", "Impact", sans-serif;
+  --font-wide: "Unbounded", "Arial Black", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #f4f3ef;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #050505;
+    color: #f4f3ef;
+    overflow-x: clip;
+  }
+
+  /* Custom brutalist scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2c2c2a;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ef3e2c;
+  }
+}
+
+/* Signature Typography Helpers */
+.font-condensed {
+  font-family: var(--font-condensed);
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+}
+
+.font-wide {
+  font-family: var(--font-wide);
+  letter-spacing: -0.04em;
+  line-height: 0.88;
+}
+
+/* Brutalist Editorial Hairlines */
+.rule-light {
+  border-color: rgba(244, 243, 239, 0.16);
+}
+
+.rule-dark {
+  border-color: rgba(5, 5, 5, 0.22);
+}
+
+/* Subtle film grain overlay for tactile magazine texture */
+.grain-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Marquee animation */
+@keyframes marquee-x {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-x 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Editorial underline link hover effect */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid currentColor;
+  transition: color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.editorial-link:hover {
+  transform: translateY(-1px);
+}
+
+/* Cutting-mat grid for technical imagery */
+.cutting-mat {
+  background-color: #0b0b0b;
+  background-image:
+    linear-gradient(to right, rgba(244, 243, 239, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 243, 239, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
